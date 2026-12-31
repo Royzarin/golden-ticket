@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- À retirer le jour de la mise en ligne officielle -->
+<meta name="robots" content="noindex, nofollow">
+<title>Golden Ticket | Prisoners of Twilight-Town</title>
+<meta name="description" content="Gagne un voyage à San Francisco pour deux, avec visite d'Alcatraz.">
+<meta name="theme-color" content="#8c0f0c">
+<link rel="icon" href="assets/kaze.png">
+<link rel="preload" href="assets/sofia.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ville" id="ville" aria-hidden="true"></div>
+
+<main class="scene" id="scene">
+  <header class="face-ui" id="haut">
+    <img class="kaze" src="assets/kaze.png" alt="KAZÉ" width="44" height="44">
+    <img class="titre" src="assets/titre.png" alt="Prisoners of Twilight-Town">
+  </header>
+
+  <div class="cadre ombre-cadre" aria-hidden="true"><div class="ombre" id="ombre"><img src="assets/tranche.png" alt=""></div></div>
+
+  <div class="cadre" id="cadre">
+    <div class="ticket" id="ticket">
+      <div class="recto" id="recto">
+        <img src="assets/face.webp" alt="Ticket doré déchiré, avec l'île d'Alcatraz visible dans la déchirure" draggable="false">
+        <div class="lueur" id="lueur" aria-hidden="true"></div>
+        <div class="nom" id="nom" hidden><div id="nom-prenom"></div><div id="nom-nom"></div></div>
+      </div>
+      <div class="verso" id="verso">
+        <img src="assets/dos.webp" alt="" draggable="false">
+        <div class="mot" id="mot" hidden></div>
+        <form id="form" novalidate hidden>
+          <h2>À toi de jouer</h2>
+          <div class="champs">
+            <div><label for="prenom">Prénom</label><input id="prenom" name="prenom" autocomplete="given-name" maxlength="60" aria-describedby="e-prenom"><p class="err" id="e-prenom" role="alert"></p></div>
+            <div><label for="nomf">Nom</label><input id="nomf" name="nom" autocomplete="family-name" maxlength="60" aria-describedby="e-nomf"><p class="err" id="e-nomf" role="alert"></p></div>
+            <div class="large"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" maxlength="160" aria-describedby="e-email"><p class="err" id="e-email" role="alert"></p></div>
+            <div class="large"><label for="naissance">Date de naissance</label><input id="naissance" name="naissance" type="date" min="1900-01-01" autocomplete="bday" aria-describedby="e-naissance"><p class="err" id="e-naissance" role="alert"></p></div>
+            <div class="large"><label for="pays">Pays</label><select id="pays" name="pays" autocomplete="country-name"><option>France</option><option>Belgique</option><option>Suisse</option><option>Luxembourg</option></select></div>
+          </div>
+          <div>
+            <label class="coche"><input id="reglement" name="reglement" type="checkbox" aria-describedby="e-reglement"><span>J'accepte le <a href="infos.html#reglement" target="_blank" rel="noopener">règlement du jeu</a></span></label>
+            <p class="err" id="e-reglement" role="alert"></p>
+          </div>
+          <input class="piege" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div>
+            <button class="bouton" id="valider" type="submit">Valider</button>
+            <p class="err" id="e-envoi" role="alert"></p>
+          </div>
+          <p class="petit">Données effacées après [DURÉE À VALIDER]. <a href="infos.html#donnees" target="_blank" rel="noopener">Tes droits</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <button class="revenir" id="revenir" type="button" hidden>Revenir</button>
+
+  <div class="face-ui bas" id="bas" aria-live="polite">
+    <h1 id="h1">Gagne un voyage à San Francisco</h1>
+    <p id="texte">5 jours à deux, avec visite d'Alcatraz. Remplis ton ticket pour participer au tirage au sort.</p>
+    <button class="bouton" id="jouer" type="button">Je tente ma chance</button>
+    <a class="lien" id="lien" href="lot.html">Voir ce qu'il y a à gagner</a>
+  </div>
+</main>
+<noscript><p style="position:relative;padding:24px;color:#fff">Active JavaScript pour participer au jeu.</p></noscript>
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

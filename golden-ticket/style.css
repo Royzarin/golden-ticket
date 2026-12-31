@@ -1,0 +1,75 @@
+@font-face{font-family:'Sofia Ticket';src:url(assets/sofia.woff2) format('woff2');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:#8c0f0c;-webkit-text-size-adjust:100%}
+body{margin:0;color:#fff;font-family:'Sofia Ticket','Arial Narrow',sans-serif;overflow-x:hidden}
+h1,h2,p{margin:0}
+button,input,select{font-family:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.verso :focus-visible{outline-color:#a3120f;outline-offset:2px}
+
+.ville{position:fixed;inset:-24px;background:url(assets/ville.jpg) center/cover;opacity:.8;will-change:transform}
+.scene{position:relative;width:100%;max-width:430px;min-height:100vh;min-height:100svh;margin:0 auto;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;overflow:clip}
+.scene.dos{min-height:max(100svh,790px)}
+
+.face-ui{position:relative;padding:24px;transition:opacity .3s,visibility 0s}
+.dos .face-ui{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility 0s .3s}
+.kaze{display:block;width:44px;height:44px}
+.titre{display:block;width:100%;height:auto;margin-top:20px}
+.bas{z-index:2;display:flex;flex-direction:column;gap:14px;padding-top:0;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+h1{font-size:46px;font-weight:800;line-height:1;text-wrap:balance}
+.fin h1{font-size:37px}
+.bas p{font-size:19px;font-weight:500;line-height:1.35}
+.bouton{width:100%;min-height:60px;border:0;border-radius:0;background:#0b0b0d;color:#fff;font-size:24px;font-weight:800;cursor:pointer}
+.bouton:disabled{opacity:.65;cursor:default}
+.lien{align-self:center;display:flex;align-items:center;min-height:44px;margin-top:-6px;color:#fff;font-size:18px;font-weight:600}
+
+/* Le ticket : 308 x 692 px, posé en hauteur, tourné par script.js */
+.cadre{position:absolute;left:50%;top:60px;width:308px;height:692px;margin-left:-154px;perspective:1300px;touch-action:pan-y;pointer-events:none}
+.ticket,.ombre,.recto,.verso{position:absolute;inset:0}
+.ticket{transform-style:preserve-3d;pointer-events:auto;cursor:grab;-webkit-user-select:none;user-select:none}
+.dos .ticket{cursor:auto;-webkit-user-select:auto;user-select:auto}
+.ombre{filter:blur(16px);opacity:.5}
+.ombre img{width:100%;height:100%;filter:brightness(0)}
+.tranche{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.recto,.verso{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.recto{overflow:hidden;transform:translateZ(4px)}
+.verso{transform:rotateY(180deg) translateZ(4px);color:#2a1a05;pointer-events:none}
+.dos .verso{pointer-events:auto}
+.recto>img,.verso>img{position:absolute;inset:0;width:100%;height:100%}
+.lueur{position:absolute;inset:0;background:linear-gradient(168deg,rgba(255,240,200,0) 40%,rgba(255,240,200,.42) 50%,rgba(255,240,200,0) 60%) 0 20%/100% 300%;-webkit-mask:url(assets/face.webp) 0 0/100% 100% no-repeat;mask:url(assets/face.webp) 0 0/100% 100% no-repeat}
+.nom{position:absolute;right:245px;bottom:66px;width:300px;transform-origin:100% 100%;transform:rotate(90deg);text-align:right;color:#2a1a05;font-size:35px;font-weight:800;line-height:.98;white-space:nowrap}
+.mot{position:absolute;left:50%;top:50%;width:636px;transform:translate(-50%,-50%) rotate(-90deg);text-align:center;font-weight:900;font-size:170px;line-height:.9;letter-spacing:-.02em}
+.mot.long{font-size:103px}
+
+form{position:absolute;inset:0;padding:38px 37px 34px;display:flex;flex-direction:column;justify-content:space-between;font-size:16px;line-height:1.25}
+form h2{font-size:33px;font-weight:800;line-height:1}
+.champs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}
+.large{grid-column:1/-1}
+.champs label{display:block;margin-bottom:4px;font-weight:600}
+.champs input,.champs select{display:block;width:100%;height:46px;margin:0;border:2px solid #2a1a05;border-radius:0;background:#fff;color:#0b0b0d;padding:0 9px;font-size:18px;font-weight:600;-webkit-appearance:none;appearance:none}
+.champs select{-webkit-appearance:auto;appearance:auto}
+.champs [aria-invalid=true]{border-color:#a3120f}
+.err{color:#a3120f;font-weight:700;margin-top:2px}
+.err:empty{display:none}
+.coche{display:flex;align-items:center;gap:10px;min-height:44px}
+.coche input{flex:none;width:26px;height:26px;margin:0;accent-color:#0b0b0d}
+form a{color:inherit}
+form .bouton{min-height:57px;font-size:23px}
+.petit{font-size:14px}
+.petit a{white-space:nowrap}
+.piege{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.revenir{position:absolute;left:12px;top:8px;min-height:44px;padding:0 12px;border:0;background:none;color:#fff;font-size:18px;font-weight:700;cursor:pointer}
+
+/* Écrans peu hauts : barres du navigateur visibles, petits téléphones */
+@media (max-height:780px){
+  .face-ui{padding-top:16px}
+  .bas{padding-top:0;gap:10px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  .kaze{width:34px;height:34px}
+  .titre{width:78%;margin:12px auto 0}
+  h1{font-size:40px}
+  .bas p{font-size:18px;line-height:1.3}
+  .bouton{min-height:56px}
+}
+@media (max-width:350px){h1{font-size:36px}}
+@media (min-width:500px){.scene{max-width:480px;padding:0 25px}}
